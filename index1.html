@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Keysa Annajwa — Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,400;1,600&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        maroon: {
+                            50: '#fbeaea',
+                            100: '#f4c6c6',
+                            200: '#e58a8a',
+                            300: '#c94a4a',
+                            400: '#a52222',
+                            500: '#7a0f0f',
+                            600: '#5a0808',
+                            700: '#4A0404',
+                            800: '#320505',
+                            900: '#1a0202',
+                        },
+                        cyber: '#09090b',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color .6s ease, color .6s ease;
+        }
+
+        *,
+        *::before,
+        *::after {
+            transition: background-color .5s ease, color .5s ease, border-color .5s ease, box-shadow .5s ease;
+        }
+
+        /* Themed backgrounds */
+        .theme-bg {
+            background:
+                radial-gradient(ellipse at 20% 10%, rgba(122, 15, 15, .35), transparent 55%),
+                radial-gradient(ellipse at 80% 90%, rgba(50, 5, 5, .6), transparent 60%),
+                #09090b;
+        }
+
+        html:not(.dark) .theme-bg {
+            background:
+                radial-gradient(ellipse at 20% 10%, rgba(165, 34, 34, .10), transparent 55%),
+                radial-gradient(ellipse at 80% 90%, rgba(50, 5, 5, .06), transparent 60%),
+                #F8FAFC;
+        }
+
+        /* Glass */
+        .glass {
+            background: rgba(20, 4, 4, 0.45);
+            border: 1px solid rgba(201, 74, 74, 0.25);
+            backdrop-filter: blur(14px);
+        }
+
+        html:not(.dark) .glass {
+            background: rgba(255, 255, 255, 0.65);
+            border: 1px solid rgba(122, 15, 15, 0.18);
+            backdrop-filter: blur(14px);
+        }
+
+        /* Scroll indicator */
+        @keyframes bob {
+
+            0%,
+            100% {
+                transform: translateY(0);
+                opacity: .7
+            }
+
+            50% {
+                transform: translateY(10px);
+                opacity: 1
+            }
+        }
+
+        .bob {
+            animation: bob 1.8s ease-in-out infinite;
+        }
+
+        /* 3D tilt card */
+        .tilt-wrap {
+            perspective: 1000px;
+        }
+
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform .15s ease-out, box-shadow .3s ease;
+            will-change: transform;
+        }
+
+        /* Story link */
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #a52222, #c94a4a);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform .3s ease;
+        }
+
+        .nav-link:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* Hero title */
+        .hero-title {
+            background: linear-gradient(90deg, #ffffff 0%, #f4c6c6 40%, #a52222 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        html:not(.dark) .hero-title {
+            background: linear-gradient(90deg, #0F172A 0%, #4A0404 55%, #7a0f0f 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Fade in on scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity .8s ease, transform .8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Buttons */
+        .btn-maroon {
+            background: linear-gradient(135deg, #7a0f0f, #4A0404);
+            color: #fff;
+            box-shadow: 0 8px 24px -8px rgba(165, 34, 34, .6);
+        }
+
+        .btn-maroon:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px -8px rgba(201, 74, 74, .7);
+        }
+
+        /* Certificate zoom */
+        .cert-img {
+            transition: transform .6s ease;
+        }
+
+        .cert-card:hover .cert-img {
+            transform: scale(1.08);
+        }
+
+        /* Toggle switch */
+        .switch {
+            width: 52px;
+            height: 28px;
+            border-radius: 999px;
+            background: rgba(74, 4, 4, .5);
+            position: relative;
+            cursor: pointer;
+            border: 1px solid rgba(201, 74, 74, .4);
+        }
+
+        .switch::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f4c6c6, #a52222);
+            transition: transform .35s cubic-bezier(.4, .2, .2, 1);
+        }
+
+        html:not(.dark) .switch {
+            background: rgba(241, 245, 249, 1);
+            border-color: rgba(122, 15, 15, .3);
+        }
+
+        html:not(.dark) .switch::after {
+            transform: translateX(24px);
+            background: linear-gradient(135deg, #4A0404, #7a0f0f);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            background: rgba(0, 0, 0, .75);
+            backdrop-filter: blur(8px);
+        }
+
+        html:not(.dark) .modal-overlay {
+            background: rgba(15, 23, 42, .55);
+        }
+
+        /* Slider */
+        .slide {
+            display: none;
+        }
+
+        .slide.active {
+            display: block;
+            animation: fadeIn .5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0
+            }
+
+            to {
+                opacity: 1
+            }
+        }
+
+        /* Text colors light mode enforce */
+        html:not(.dark) .text-adaptive {
+            color: #0F172A;
+        }
+
+        html.dark .text-adaptive {
+            color: #ffffff;
+        }
+
+        html:not(.dark) .text-adaptive-muted {
+            color: #334155;
+        }
+
+        html.dark .text-adaptive-muted {
+            color: #d4d4d8;
+        }
+
+        /* Contact glow */
+        .contact-card:hover {
+            transform: translateY(-6px) scale(1.03);
+        }
+
+        /* Hide scrollbar for slider counter area */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="theme-bg text-adaptive min-h-screen overflow-x-hidden">
+
+    <!-- Canvas Background -->
+    <canvas id="netCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 opacity-0 -translate-y-full transition-all duration-500">
+        <div class="glass mx-3 md:mx-8 mt-3 rounded-2xl px-4 md:px-6 py-3 flex items-center justify-between">
+            <a href="#hero" class="font-bold tracking-widest text-sm md:text-base text-adaptive">
+                KEYSA<span class="text-maroon-300">.</span>
+            </a>
+            <div class="hidden md:flex items-center gap-7 text-sm font-medium text-adaptive">
+                <a href="#about" class="nav-link">About Me</a>
+                <div class="relative group">
+                    <button class="nav-link flex items-center gap-1">Showcase
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M6 9l6 6 6-6" />
+                        </svg>
+                    </button>
+                    <div
+                        class="absolute top-full right-0 mt-3 w-52 glass rounded-xl p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+                        <a href="#focus" class="block px-3 py-2 rounded-lg hover:bg-maroon-500/20">Focus Skills</a>
+                        <a href="#certificates"
+                            class="block px-3 py-2 rounded-lg hover:bg-maroon-500/20">Certificates</a>
+                        <a href="#projects" class="block px-3 py-2 rounded-lg hover:bg-maroon-500/20">Projects</a>
+                    </div>
+                </div>
+                <a href="#contact" class="nav-link">Contact Me</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <button id="mobileMenuBtn" class="md:hidden text-adaptive p-2">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 6h18M3 12h18M3 18h18" />
+                    </svg>
+                </button>
+                <div id="themeToggle" class="switch" role="switch" aria-label="Toggle theme"></div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="md:hidden hidden mx-3 mt-2 glass rounded-2xl p-4 space-y-2 text-adaptive">
+            <a href="#about" class="block px-3 py-2 rounded-lg hover:bg-maroon-500/20">About Me</a>
+            <a href="#focus" class="block px-3 py-2 rounded-lg hover:bg-maroon-500/20">Focus Skills</a>
+            <a href="#certificates" class="block px-3 py-2 rounded-lg hover:bg-maroon-500/20">Certificates</a>
+            <a href="#projects" class="block px-3 py-2 rounded-lg hover:bg-maroon-500/20">Projects</a>
+            <a href="#contact" class="block px-3 py-2 rounded-lg hover:bg-maroon-500/20">Contact Me</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="hero" class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4">
+        <div class="text-center">
+            <p class="text-xs md:text-sm uppercase tracking-[0.5em] text-maroon-300 mb-6 reveal">Portfolio · 2026</p>
+            <h1
+                class="hero-title font-serif italic text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-semibold leading-tight reveal">
+                Welcome to my<br />portfolio website
+            </h1>
+            <p class="mt-6 text-sm md:text-base text-adaptive-muted max-w-xl mx-auto reveal">
+                Networking · Systems · Craft.
+            </p>
+        </div>
+        <a href="#about" class="absolute bottom-10 flex flex-col items-center gap-2 text-adaptive-muted bob">
+            <span class="text-[10px] tracking-[0.3em] uppercase">Scroll</span>
+            <svg width="20" height="30" viewBox="0 0 24 32" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="1" width="18" height="30" rx="9" />
+                <path d="M12 8v6" />
+            </svg>
+        </a>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="relative z-10 py-24 md:py-32 px-4 md:px-8">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+            <div class="tilt-wrap flex justify-center reveal">
+                <div id="tiltCard"
+                    class="tilt-card relative w-64 h-80 md:w-80 md:h-96 rounded-3xl glass overflow-hidden group">
+                    <div
+                        class="absolute -inset-1 rounded-3xl bg-gradient-to-br from-maroon-400/40 via-transparent to-maroon-700/40 blur-xl opacity-60 group-hover:opacity-100 transition">
+                    </div>
+                    <div class="relative w-full h-full flex items-center justify-center">
+                        <img id="img-portrait"
+                            src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600&q=80"
+                            alt="Keysa Annajwa" class="w-full h-full object-cover"
+                            onerror="this.src='https://placehold.co/600x800/320505/ffffff?text=KEYSA'" />
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-maroon-900/80 via-transparent to-transparent">
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4 text-white">
+                            <p class="text-[10px] tracking-[0.4em] uppercase text-maroon-200">Profile</p>
+                            <p class="font-semibold">Keysa Annajwa</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="reveal">
+                <p class="text-xs uppercase tracking-[0.4em] text-maroon-400 mb-4">About Me</p>
+                <h2 class="text-4xl md:text-6xl font-bold text-adaptive leading-tight">KEYSA <span
+                        class="text-maroon-400">ANNAJWA</span></h2>
+                <p class="mt-3 text-adaptive-muted text-base md:text-lg">Kelas 11 · SMKN 13 Kota Bekasi</p>
+                <p class="mt-6 text-adaptive-muted leading-relaxed">
+                    Siswa Teknik Komputer dan Jaringan dengan ketertarikan mendalam pada manajemen jaringan modern.
+                    Memiliki komitmen kuat untuk terus meningkatkan keahlian teknis melalui sertifikasi, eksplorasi lab,
+                    dan proyek mandiri.
+                    Berambisi untuk memulai karier sebagai Network Engineer profesional dan berkontribusi dalam
+                    mengoptimalkan performa infrastruktur IT.
+                </p>
+
+                <div class="mt-8">
+                    <p class="text-xs uppercase tracking-[0.3em] text-adaptive-muted mb-4">Tech Stack</p>
+                    <div class="flex flex-wrap gap-3">
+                        <div
+                            class="glass px-5 py-3 rounded-xl flex items-center gap-2 hover:-translate-y-1 hover:scale-105 transition">
+                            <span
+                                class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-400 to-blue-700 flex items-center justify-center text-white font-bold text-xs">C</span>
+                            <span class="text-adaptive text-sm font-medium">Cisco Packet Tracer</span>
+                        </div>
+                        <div
+                            class="glass px-5 py-3 rounded-xl flex items-center gap-2 hover:-translate-y-1 hover:scale-105 transition">
+                            <span
+                                class="w-8 h-8 rounded-lg bg-gradient-to-br from-red-500 to-maroon-700 flex items-center justify-center text-white font-bold text-xs">G</span>
+                            <span class="text-adaptive text-sm font-medium">GNS3</span>
+                        </div>
+                        <div
+                            class="glass px-5 py-3 rounded-xl flex items-center gap-2 hover:-translate-y-1 hover:scale-105 transition">
+                            <span
+                                class="w-8 h-8 rounded-lg bg-gradient-to-br from-yellow-400 to-blue-600 flex items-center justify-center text-white font-bold text-xs">Py</span>
+                            <span class="text-adaptive text-sm font-medium">Python</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Focus Skills -->
+    <section id="focus" class="relative z-10 py-24 md:py-32 px-4 md:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <p class="text-xs uppercase tracking-[0.4em] text-maroon-400 mb-3">Showcase Portfolio</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-adaptive">Focus &amp; Skills</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6 md:gap-8">
+                <!-- Card 1 -->
+                <div
+                    class="glass rounded-3xl p-8 hover:-translate-y-2 hover:border-maroon-400 transition-all duration-300 reveal group">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-gradient-to-br from-maroon-500 to-maroon-800 flex items-center justify-center mb-6 group-hover:scale-110 transition">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <rect x="2" y="4" width="20" height="6" rx="1" />
+                            <rect x="2" y="14" width="20" height="6" rx="1" />
+                            <circle cx="6" cy="7" r="1" />
+                            <circle cx="6" cy="17" r="1" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-adaptive mb-3">Network Administrator</h3>
+                    <p class="text-adaptive-muted text-sm leading-relaxed">Merancang, mengonfigurasi, dan memelihara
+                        infrastruktur jaringan internal organisasi agar selalu stabil dan aman.</p>
+                </div>
+                <!-- Card 2 -->
+                <div
+                    class="glass rounded-3xl p-8 hover:-translate-y-2 hover:border-maroon-400 transition-all duration-300 reveal group">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-gradient-to-br from-maroon-500 to-maroon-800 flex items-center justify-center mb-6 group-hover:scale-110 transition">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <polyline points="16 18 22 12 16 6" />
+                            <polyline points="8 6 2 12 8 18" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-adaptive mb-3">Web Implementation (AI-Assisted)</h3>
+                    <p class="text-adaptive-muted text-sm leading-relaxed">Membangun website menggunakan metode Vibe
+                        Coding (Code with AI) dengan fokus khusus pada pembuatan website statis yang tidak harus
+                        menyimpan sebuah data.</p>
+                </div>
+                <!-- Card 3 -->
+                <div
+                    class="glass rounded-3xl p-8 hover:-translate-y-2 hover:border-maroon-400 transition-all duration-300 reveal group">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-gradient-to-br from-maroon-500 to-maroon-800 flex items-center justify-center mb-6 group-hover:scale-110 transition">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" />
+                            <path d="M3 9h18M3 15h18M9 3v18M15 3v18" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-adaptive mb-3">Microsoft Excel</h3>
+                    <p class="text-adaptive-muted text-sm leading-relaxed">Mengolah, menganalisis, dan menyajikan data
+                        secara terstruktur menggunakan formula, fungsi logika, serta visualisasi data yang efisien.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificates -->
+    <section id="certificates" class="relative z-10 py-24 md:py-32 px-4 md:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <p class="text-xs uppercase tracking-[0.4em] text-maroon-400 mb-3">Credentials</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-adaptive">Certificates</h2>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <!-- 1 -->
+                <div class="cert-card glass rounded-2xl overflow-hidden reveal">
+                    <div class="aspect-[4/3] overflow-hidden bg-maroon-900/40"><img id="img-cert-1"
+                            src="assets/certificate-1.jpg"
+                            onerror="this.src='https://placehold.co/600x450/320505/f4c6c6?text=Certificate+1'"
+                            class="cert-img w-full h-full object-cover" alt="Certificate 1" /></div>
+                    <div class="p-5">
+                        <h3 class="text-adaptive font-semibold mb-3">Cisco Networking Basics</h3><a href="https://www.credly.com/badges/aa35f262-7467-4604-8548-d1ffa7608dc7"
+                            class="btn-maroon inline-block px-4 py-2 rounded-lg text-sm font-medium">Tampilkan
+                            Kredensial</a>
+                    </div>
+                </div>
+                <!-- 2 -->
+                <div class="cert-card glass rounded-2xl overflow-hidden reveal">
+                    <div class="aspect-[4/3] overflow-hidden bg-maroon-900/40"><img id="img-cert-2"
+                            src="assets/certificate-2.jpg"
+                            onerror="this.src='https://placehold.co/600x450/4A0404/f4c6c6?text=Certificate+2'"
+                            class="cert-img w-full h-full object-cover" alt="Certificate 2" /></div>
+                    <div class="p-5">
+                        <h3 class="text-adaptive font-semibold mb-3">English for IT Needs and Responsibilities</h3><a href="https://www.credly.com/badges/18d04cfb-0168-415d-8a80-78b809f6d6bd"
+                            class="btn-maroon inline-block px-4 py-2 rounded-lg text-sm font-medium">Tampilkan
+                            Kredensial</a>
+                    </div>
+                </div>
+                <!-- 3 -->
+                <div class="cert-card glass rounded-2xl overflow-hidden reveal">
+                    <div class="aspect-[4/3] overflow-hidden bg-maroon-900/40"><img id="img-cert-3"
+                            src="assets/certificate-3.jpg"
+                            onerror="this.src='https://placehold.co/600x450/320505/f4c6c6?text=Certificate+3'"
+                            class="cert-img w-full h-full object-cover" alt="Certificate 3" /></div>
+                    <div class="p-5">
+                        <h3 class="text-adaptive font-semibold mb-3">Python Essential 1</h3><a href="https://www.credly.com/badges/4661e3cf-4ac1-46a2-a6c5-275719f5a313"
+                            class="btn-maroon inline-block px-4 py-2 rounded-lg text-sm font-medium">Tampilkan
+                            Kredensial</a>
+                    </div>
+                </div>
+                <!-- 4 -->
+                <div class="cert-card glass rounded-2xl overflow-hidden reveal">
+                    <div class="aspect-[4/3] overflow-hidden bg-maroon-900/40"><img id="img-cert-4"
+                            src="assets/certificate-4.jpg"
+                            onerror="this.src='https://placehold.co/600x450/4A0404/f4c6c6?text=Certificate+4'"
+                            class="cert-img w-full h-full object-cover" alt="Certificate 4" /></div>
+                    <div class="p-5">
+                        <h3 class="text-adaptive font-semibold mb-3">INTRODUCTION TO CYBERSECURITY</h3><a href="https://www.credly.com/badges/e96a1a59-af11-4483-b0d4-1d40c538cd03"
+                            class="btn-maroon inline-block px-4 py-2 rounded-lg text-sm font-medium">Tampilkan
+                            Kredensial</a>
+                    </div>
+                </div>
+                <!-- 5 -->
+                <div class="cert-card glass rounded-2xl overflow-hidden reveal">
+                    <div class="aspect-[4/3] overflow-hidden bg-maroon-900/40"><img id="img-cert-5"
+                            src="assets/certificate-5.jpg"
+                            onerror="this.src='https://placehold.co/600x450/320505/f4c6c6?text=Certificate+5'"
+                            class="cert-img w-full h-full object-cover" alt="Certificate 5" /></div>
+                    <div class="p-5">
+                        <h3 class="text-adaptive font-semibold mb-3">AI ASEAN MODULE</h3><a href="#"
+                            class="btn-maroon inline-block px-4 py-2 rounded-lg text-sm font-medium">Tampilkan
+                            Kredensial</a>
+                    </div>
+                </div>
+                <!-- 6 -->
+                <div class="cert-card glass rounded-2xl overflow-hidden reveal">
+                    <div class="aspect-[4/3] overflow-hidden bg-maroon-900/40"><img id="img-cert-6"
+                            src="assets/certificate-6.jpg"
+                            onerror="this.src='https://placehold.co/600x450/4A0404/f4c6c6?text=Certificate+6'"
+                            class="cert-img w-full h-full object-cover" alt="Certificate 6" /></div>
+                    <div class="p-5">
+                        <h3 class="text-adaptive font-semibold mb-3">Web Development Bootcamp</h3><a href="#"
+                            class="btn-maroon inline-block px-4 py-2 rounded-lg text-sm font-medium">Tampilkan
+                            Kredensial</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="relative z-10 py-24 md:py-32 px-4 md:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <p class="text-xs uppercase tracking-[0.4em] text-maroon-400 mb-3">Case Studies</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-adaptive">Projects</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+
+                <!-- Project 1 -->
+                <div class="glass rounded-2xl overflow-hidden reveal group flex flex-col">
+                    <div class="aspect-video overflow-hidden bg-black">
+                        <img id="img-project-cover-1" src="assets/project1-cover.jpg"
+                            onerror="this.src='https://placehold.co/1600x900/09090b/f4c6c6?text=Project+1'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                            alt="Project 1" />
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <h3 class="text-lg font-bold text-adaptive mb-2">Automated IPAM & BoQ</h3>
+                        <p class="text-adaptive-muted text-sm flex-1">Desain jaringan LAN multi-VLAN untuk kantor cabang
+                            dengan segmentasi user & server, routing inter-VLAN, dan DHCP terpusat.</p>
+                        <div class="flex gap-2 mt-5">
+                            <a href="https://github.com/keyofnajwa/automated-ipam-boq-multivlan-project" target="_blank"
+                                class="flex-1 glass border border-maroon-400/40 text-adaptive text-xs font-semibold px-3 py-2 rounded-lg flex items-center justify-center gap-2 hover:border-maroon-400">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.07.78 2.15 0 1.55-.02 2.79-.02 3.17 0 .31.21.67.79.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                                </svg>
+                                GitHub
+                            </a>
+                            <button onclick="openModal(0)"
+                                class="btn-maroon flex-1 text-xs font-semibold px-3 py-2 rounded-lg">Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="glass rounded-2xl overflow-hidden reveal group flex flex-col">
+                    <div class="aspect-video overflow-hidden bg-black">
+                        <img id="img-project-cover-2" src="assets/project2-cover.jpg"
+                            onerror="this.src='https://placehold.co/1600x900/09090b/f4c6c6?text=Project+2'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                            alt="Project 2" />
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <h3 class="text-lg font-bold text-adaptive mb-2">Otomasi Jaringan Multi-Site</h3>
+                        <p class="text-adaptive-muted text-sm flex-1">Mengembangkan sistem otomasi jaringan berbasis Python untuk menyinkronkan konfigurasi perangkat MikroTik pada lingkungan multi-site</p>
+                        <div class="flex gap-2 mt-5">
+                            <a href="https://github.com/keyofnajwa/Multi-Site-Network-Automation-Engine" target="_blank"
+                                class="flex-1 glass border border-maroon-400/40 text-adaptive text-xs font-semibold px-3 py-2 rounded-lg flex items-center justify-center gap-2 hover:border-maroon-400">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.07.78 2.15 0 1.55-.02 2.79-.02 3.17 0 .31.21.67.79.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                                </svg>
+                                GitHub
+                            </a>
+                            <button onclick="openModal(1)"
+                                class="btn-maroon flex-1 text-xs font-semibold px-3 py-2 rounded-lg">Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="glass rounded-2xl overflow-hidden reveal group flex flex-col">
+                    <div class="aspect-video overflow-hidden bg-black">
+                        <img id="img-project-cover-3" src="assets/project3-cover.jpg"
+                            onerror="this.src='https://placehold.co/1600x900/09090b/f4c6c6?text=Project+3'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                            alt="Project 3" />
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <h3 class="text-lg font-bold text-adaptive mb-2">TELEGRAM NOC</h3>
+                        <p class="text-adaptive-muted text-sm flex-1">Script Python untuk monitoring uptime perangkat
+                            jaringan via ICMP & SNMP dengan notifikasi realtime ke Telegram bot.</p>
+                        <div class="flex gap-2 mt-5">
+                            <a href="https://github.com/keyofnajwa/Multi-Segment-DHCP-Allocation-with-Telegram-Alerting/blob/main/README.md" target="_blank"
+                                class="flex-1 glass border border-maroon-400/40 text-adaptive text-xs font-semibold px-3 py-2 rounded-lg flex items-center justify-center gap-2 hover:border-maroon-400">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.07.78 2.15 0 1.55-.02 2.79-.02 3.17 0 .31.21.67.79.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                                </svg>
+                                github
+                            </a>
+                            <button onclick="openModal(2)"
+                                class="btn-maroon flex-1 text-xs font-semibold px-3 py-2 rounded-lg">Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="glass rounded-2xl overflow-hidden reveal group flex flex-col">
+                    <div class="aspect-video overflow-hidden bg-black">
+                        <img id="img-project-cover-4" src="assets/project4-cover.jpg"
+                            onerror="this.src='https://placehold.co/1600x900/09090b/f4c6c6?text=Project+4'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                            alt="Project 4" />
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <h3 class="text-lg font-bold text-adaptive mb-2">WEB TKJ EXAM PREP</h3>
+                        <p class="text-adaptive-muted text-sm flex-1">Menyediakan media belajar yang praktis, terarah, dan mudah diakses agar siswa lebih siap menghadapi UAS..</p>
+                        <div class="flex gap-2 mt-5">
+                            <a href="https://web-belajar-uas.vercel.app/" target="_blank"
+                                class="flex-1 glass border border-maroon-400/40 text-adaptive text-xs font-semibold px-3 py-2 rounded-lg flex items-center justify-center gap-2 hover:border-maroon-400">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.07.78 2.15 0 1.55-.02 2.79-.02 3.17 0 .31.21.67.79.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                                </svg>
+                                Website
+                            </a>
+                            <button onclick="openModal(3)"
+                            class="btn-maroon flex-1 text-xs font-semibold px-3 py-2 rounded-lg">Details</button>
+                            
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="glass rounded-2xl overflow-hidden reveal group flex flex-col">
+                    <div class="aspect-video overflow-hidden bg-black">
+                        <img id="img-project-cover-5" src="assets/project5-cover.jpg"
+                            onerror="this.src='https://placehold.co/1600x900/09090b/f4c6c6?text=Project+5'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                            alt="Project 5" />
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <h3 class="text-lg font-bold text-adaptive mb-2">NeTautomate GREEN</h3>
+                        <p class="text-adaptive-muted text-sm flex-1">Website monitoring MikroTik berbasis Python Flask yang menampilkan informasi router secara real-time melalui koneksi SSH dalam satu dashboard terpusat.</p>
+                        <div class="flex gap-2 mt-5">
+                            <a href="https://github.com/keyofnajwa/netautomate-mikrotik" target="_blank"
+                                class="flex-1 glass border border-maroon-400/40 text-adaptive text-xs font-semibold px-3 py-2 rounded-lg flex items-center justify-center gap-2 hover:border-maroon-400">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.07.78 2.15 0 1.55-.02 2.79-.02 3.17 0 .31.21.67.79.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                                </svg>
+                                GitHub
+                            </a>
+                            <button onclick="openModal(4)"
+                                class="btn-maroon flex-1 text-xs font-semibold px-3 py-2 rounded-lg">Details</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 5 -->
+                <div class="glass rounded-2xl overflow-hidden reveal group flex flex-col">
+                    <div class="aspect-video overflow-hidden bg-black">
+                        <img id="img-project-cover-5" src="assets/project5-cover.jpg"
+                            onerror="this.src='https://placehold.co/1600x900/09090b/f4c6c6?text=Project+5'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                            alt="Project 5" />
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <h3 class="text-lg font-bold text-adaptive mb-2">Static Portfolio (Vibe Coding)</h3>
+                        <p class="text-adaptive-muted text-sm flex-1">Website portfolio statis dibangun dengan HTML,
+                            Tailwind CSS & vanilla JS menggunakan pendekatan Vibe Coding bersama AI.</p>
+                        <div class="flex gap-2 mt-5">
+                            <a href="#" target="_blank"
+                                class="flex-1 glass border border-maroon-400/40 text-adaptive text-xs font-semibold px-3 py-2 rounded-lg flex items-center justify-center gap-2 hover:border-maroon-400">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.07.78 2.15 0 1.55-.02 2.79-.02 3.17 0 .31.21.67.79.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                                </svg>
+                                GitHub
+                            </a>
+                            <button onclick="openModal(4)"
+                                class="btn-maroon flex-1 text-xs font-semibold px-3 py-2 rounded-lg">Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote -->
+    <section class="relative z-10 py-24 md:py-32 px-4 md:px-8">
+        <div class="max-w-4xl mx-auto text-center reveal">
+            <div class="flex items-center justify-center gap-4 mb-8">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent to-maroon-400"></div>
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                    class="text-maroon-400">
+                    <path d="M7 7h4v4H7zm0 6h4a4 4 0 0 1-4 4M13 7h4v4h-4zm0 6h4a4 4 0 0 1-4 4" />
+                </svg>
+                <div class="h-px flex-1 bg-gradient-to-l from-transparent to-maroon-400"></div>
+            </div>
+            <blockquote class="font-serif italic text-2xl md:text-4xl lg:text-5xl text-adaptive leading-snug">
+                "The only limit to our realization of tomorrow will be our doubts of today."
+            </blockquote>
+            <p class="mt-6 text-adaptive-muted text-sm tracking-widest uppercase">— Franklin D. Roosevelt</p>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="relative z-10 py-24 md:py-32 px-4 md:px-8">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <p class="text-xs uppercase tracking-[0.4em] text-maroon-400 mb-3">Let's Connect</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-adaptive">Contact Me</h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                <a href="https://github.com/keyofnajwa" target="_blank"
+                    class="contact-card glass rounded-2xl p-6 flex flex-col items-center gap-3 transition hover:shadow-[0_0_40px_-8px_rgba(255,255,255,0.4)]">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" class="text-adaptive">
+                        <path
+                            d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.07.78 2.15 0 1.55-.02 2.79-.02 3.17 0 .31.21.67.79.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                    </svg>
+                    <span class="font-semibold text-adaptive">GitHub</span>
+                    <span class="text-xs text-adaptive-muted">@KeyOfNajwa</span>
+                </a>
+                <a href="https://www.linkedin.com/in/keysa-annajwa-31809041a?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank"
+                    class="contact-card glass rounded-2xl p-6 flex flex-col items-center gap-3 transition hover:shadow-[0_0_40px_-8px_rgba(10,102,194,0.6)]">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="#0A66C2">
+                        <path
+                            d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.4v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.11 20.45H3.56V9h3.55v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" />
+                    </svg>
+                    <span class="font-semibold text-adaptive">LinkedIn</span>
+                    <span class="text-xs text-adaptive-muted">Keysa Annajwa</span>
+                </a>
+                <a href="mailto:Keysaannajjwa@://gmail.com" target="_blank"
+                    class="contact-card glass rounded-2xl p-6 flex flex-col items-center gap-3 transition hover:shadow-[0_0_40px_-8px_rgba(234,67,53,0.6)]">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="#EA4335">
+                        <path
+                            d="M12 12.713 0 5.457V18.5A1.5 1.5 0 0 0 1.5 20h21a1.5 1.5 0 0 0 1.5-1.5V5.457L12 12.713Z" />
+                        <path d="M12 10.647 24 3.5V3.5A1.5 1.5 0 0 0 22.5 2h-21A1.5 1.5 0 0 0 0 3.5L12 10.647Z" />
+                    </svg>
+                    <span class="font-semibold text-adaptive">Gmail</span>
+                    <span class="text-xs text-adaptive-muted">keysaannajjwa@gmail.com</span>
+                </a>
+                <a href="https://wa.link/edorpp" target="_blank"
+                    class="contact-card glass rounded-2xl p-6 flex flex-col items-center gap-3 transition hover:shadow-[0_0_40px_-8px_rgba(37,211,102,0.6)]">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="#25D366">
+                        <path
+                            d="M17.5 14.4c-.3-.1-1.7-.9-2-1s-.5-.1-.7.2-.8 1-1 1.2-.4.2-.7 0c-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.4-.5.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5H7.5c-.2 0-.5.1-.7.4-.2.3-1 1-1 2.4s1 2.8 1.1 3c.1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3ZM12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.5 5.3L2 22l4.9-1.5c1.6.9 3.3 1.3 5.1 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2Z" />
+                    </svg>
+                    <span class="font-semibold text-adaptive">WhatsApp</span>
+                    <span class="text-xs text-adaptive-muted">+62 xxx-xxxx</span>
+                </a>
+            </div>
+            <p class="text-center text-adaptive-muted text-xs mt-16">© 2026 Keysa Annajwa. Crafted with maroon &amp;
+                code.</p>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div id="modal" class="fixed inset-0 z-[100] hidden items-center justify-center modal-overlay p-3 md:p-6">
+        <div class="glass rounded-3xl w-full max-w-5xl max-h-[92vh] overflow-y-auto relative">
+            <button onclick="closeModal()"
+                class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full glass flex items-center justify-center text-adaptive hover:text-maroon-300 hover:rotate-90 transition-transform">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12" />
+                </svg>
+            </button>
+
+            <!-- Slider -->
+            <div class="relative group bg-black">
+                <div id="sliderStage" class="aspect-video w-full flex items-center justify-center overflow-hidden">
+                    <!-- slides injected -->
+                </div>
+                <button onclick="prevSlide()"
+                    class="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/60 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition hover:bg-maroon-500">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                </button>
+                <button onclick="nextSlide()"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/60 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition hover:bg-maroon-500">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 6l6 6-6 6" />
+                    </svg>
+                </button>
+                <div id="slideCounter"
+                    class="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/60 text-white text-xs font-mono">1 / 10
+                </div>
+            </div>
+
+            <!-- Dots -->
+            <div id="dots" class="flex justify-center gap-2 py-4 bg-black/40"></div>
+
+            <!-- Details -->
+            <div class="p-6 md:p-10">
+                <h3 id="modalTitle" class="text-2xl md:text-3xl font-bold text-adaptive mb-6"></h3>
+                <div class="grid md:grid-cols-2 gap-4 md:gap-6">
+                    <div class="glass rounded-2xl p-5">
+                        <p class="text-xs uppercase tracking-[0.3em] text-maroon-400 mb-2">Deskripsi Project</p>
+                        <p id="mDesc" class="text-adaptive text-sm leading-relaxed"></p>
+                    </div>
+                    <div class="glass rounded-2xl p-5">
+                        <p class="text-xs uppercase tracking-[0.3em] text-maroon-400 mb-2">Goal</p>
+                        <p id="mGoal" class="text-adaptive text-sm leading-relaxed"></p>
+                    </div>
+                    <div class="glass rounded-2xl p-5">
+                        <p class="text-xs uppercase tracking-[0.3em] text-maroon-400 mb-2">Output</p>
+                        <p id="mOutput" class="text-adaptive text-sm leading-relaxed"></p>
+                    </div>
+                    <div class="glass rounded-2xl p-5">
+                        <p class="text-xs uppercase tracking-[0.3em] text-maroon-400 mb-2">Future Key / Roadmap</p>
+                        <p id="mFuture" class="text-adaptive text-sm leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           🖼️  IMAGES — GANTI SEMUA GAMBAR DI SINI (SATU TEMPAT)
+           ---------------------------------------------------------
+           Cukup ubah URL / path di objek IMAGES di bawah ini.
+           Bisa pakai:
+             - URL online:  "https://contoh.com/foto.jpg"
+             - File lokal:  "assets/nama-file.jpg"
+           Design & fitur web TIDAK berubah — hanya sumber gambar.
+           ========================================================= */
+        const IMAGES = {
+            // Foto profil di hero section
+            portrait: "assets/PROFILE.jpeg",
+
+            // 6 gambar sertifikat (urut sesuai kartu di section Sertifikat)
+            certificates: [
+                "assets/NETWORKING-BASICS.png",
+                "assets/ENGLISH-FOR-IT-NEEDS-AND-RESPONSIBILITIES.jpg",
+                "assets/PYTHON-ESSENSTIAL-1.jpg",
+                "assets/INTRODUCTION-TO-CYBERSECURITY.png",
+                "assets/MODULE-AI-ASEAN.jpg",
+                "assets/certificate-6.jpg",
+            ],
+
+            // 5 project — tiap project punya 1 cover + 10 gambar galeri
+            projects: [
+                {
+                    cover: "assets/COVER-IPAM.jpg",
+                    gallery: [
+                        "assets/IPAM-1.jpg", "assets/IPAM-2.jpg", "assets/IPAM-3.jpg", "assets/IPAM-4.jpg", "assets/IPAM-5.jpg",
+                        "assets/IPAM-6.jpg", "assets/IPAM-7.jpg", "assets/IPAM-8.jpg", "assets/IPAM-9.jpg", 
+                    ],
+                },
+                {
+                    cover: "assets/PYTHON-1.jpg",
+                    gallery: [
+                        "assets/PYTHON-1.jpg", "assets/PYTHON-2.jpg", "assets/PYTHON-3.jpg", "assets/PYTHON-4.jpg", "assets/PYTHON-5.jpg",
+                        "assets/PYTHON-6.jpg", "assets/PYTHON-7.jpg", "assets/PYTHON-8.jpg", "assets/PYTHON-9.jpg", "assets/PYTHON-10.jpg",
+                    ],
+                },
+                {
+                    cover: "assets/tele-1.jpg",
+                    gallery: [
+                        "assets/tele-1.jpg", "assets/tele-2.jpg", "assets/tele-3.jpg", "assets/tele-4.jpg", "assets/tele-5.jpg",
+                        "assets/tele-6.jpg", ]
+                },
+                {
+                    cover: "assets/WEBTKJ-1.png",
+                    gallery: [
+                        "assets/WEBTKJ-1.png", "assets/WEBTKJ-2.png", "assets/WEBTKJ-3.png", "assets/WEBTKJ-4.png", "assets/WEBTKJ-5.png",
+                        "assets/WEBTKJ-6.png", "assets/WEBTKJ-7.png", "assets/WEBTKJ-8.png", "assets/WEBTKJ-9.png", "assets/WEBTKJ-1.png",
+                    ],
+                },
+                {
+                    cover: "assets/INTERFACE-1.jpg",
+                    gallery: [
+                        "assets/INTERFACE-1.jpg", "assets/INTERFACE-2.jpg", "assets/INTERFACE-3.jpg", "assets/INTERFACE-4.jpg", "assets/INTERFACE-5.jpg",
+                        "assets/INTERFACE-6.jpg", "assets/INTERFACE-7.jpg", 
+                    ],
+                },
+                {
+                    cover: "assets/project5-cover.jpg",
+                    gallery: [
+                        "assets/project5-img1.jpg", "assets/project5-img2.jpg", "assets/project5-img3.jpg", "assets/project5-img4.jpg", "assets/project5-img5.jpg",
+                        "assets/project5-img6.jpg", "assets/project5-img7.jpg", "assets/project5-img8.jpg", "assets/project5-img9.jpg", "assets/project5-img10.jpg",
+                    ],
+                },
+            ],
+        };
+
+        /* Terapkan IMAGES ke elemen statis (portrait, cert, project cover) */
+        (function applyImages() {
+            const setSrc = (id, url) => { const el = document.getElementById(id); if (el && url) el.src = url; };
+            setSrc('img-portrait', IMAGES.portrait);
+            IMAGES.certificates.forEach((url, i) => setSrc(`img-cert-${i + 1}`, url));
+            IMAGES.projects.forEach((p, i) => setSrc(`img-project-cover-${i + 1}`, p.cover));
+        })();
+
+        /* ================= DATA ================= */
+        const projects = [
+            {
+                title: "Automated IPAM & BoQ Docummentation",
+                desc: "Merancang dan membangun simulasi jaringan enterprise dua lantai menggunakan Cisco Packet Tracer dengan implementasi Multi-VLAN, DHCP, Port Security, IP Address Management (IPAM), serta dokumentasi BoQ dan topologi jaringan..",
+                goal: "Membuat infrastruktur jaringan yang tersegmentasi, aman, mudah dikelola, dan mendukung komunikasi antar divisi melalui konfigurasi VLAN dan layanan DHCP terpusat.",
+                output: "Topologi fisik dan logis jaringan.Konfigurasi VLAN, DHCP, Trunk, dan Port Security.Dokumentasi IP Address Mapping.Bill of Materials (BoQ) beserta estimasi biaya.Dashboard analisis perangkat dan VLAN.",
+                future: "Inter-VLAN Routing Access Control List (ACL) Spanning Tree Protocol (STP) EtherChannel Scalable IP Management & Network Expansion",
+                images: IMAGES.projects[0].gallery,
+            },
+            {
+                title: "Otomasi Jaringan Mikrotik Multi-Site",
+                desc: "Mengembangkan sistem otomasi jaringan berbasis Python untuk menyinkronkan konfigurasi perangkat MikroTik pada lingkungan multi-site, meliputi DHCP, IP Address, routing, dan NAT melalui SSH agar proses deployment lebih cepat dan konsisten..",
+                goal: "Mengurangi konfigurasi manual yang berulang pada setiap router, mempercepat sinkronisasi konfigurasi antar site, serta menjaga konsistensi dan akurasi konfigurasi jaringan.",
+                output: "Aplikasi CLI Python untuk sinkronisasi konfigurasi MikroTik. Otomatisasi deployment DHCP, IP Address, routing, dan NAT. Konfigurasi jaringan yang seragam pada seluruh router multi-site. Verifikasi hasil konfigurasi secara otomatis setelah proses deployment..",
+                future: "Bulk deployment untuk banyak router secara bersamaan. Automatic configuration validation sebelum dan sesudah deployment. Backup & rollback konfigurasi otomatis. Centralized device inventory untuk manajemen banyak router..",
+                images: IMAGES.projects[1].gallery,
+            },
+            {
+                title: "Python Network Monitor",
+                desc: "Merancang sistem DHCP Server berbasis interface fisik menggunakan MikroTik CHR dengan segmentasi jaringan per departemen serta monitoring otomatis menggunakan Netwatch yang terintegrasi dengan Bot Telegram untuk notifikasi gangguan secara real-time.",
+                goal: "Menyediakan distribusi IP yang terstruktur, meningkatkan kemudahan troubleshooting melalui segmentasi fisik, serta mempercepat respons administrator terhadap gangguan jaringan melalui sistem monitoring otomatis..",
+                output: "DHCP Server terpisah untuk setiap segmen jaringan (Guru, Lab, dan Siswa). Segmentasi jaringan berbasis interface fisik pada MikroTik CHR. Monitoring ICMP menggunakan Netwatch dengan interval otomatis. Notifikasi Telegram real-time saat perangkat mengalami status Up maupun Down.",
+                future: "Bandwidth Management. DHCP Lease Monitoring. Centralized Dashboard. Downtime Reporting. Multi-Segment Scalability.",
+                images: IMAGES.projects[2].gallery,
+            },
+            {
+                title: "WEB TKJ EXAM PREP ",
+                desc: "Website pembelajaran berbasis web yang dibuat untuk membantu siswa mempersiapkan UAS melalui latihan soal dan kisi-kisi yang diperoleh dari informasi siswa kepada guru. Platform ini dikembangkan dengan bantuan AI Studio sehingga proses penyusunan materi menjadi lebih cepat dan terstruktur.",
+                goal: "Menyediakan media belajar yang praktis, terarah, dan mudah diakses agar siswa lebih siap menghadapi UAS.",
+                output: "Portal latihan soal online, Kisi-kisi UAS per mata pelajaran, Progress pengerjaan siswa, Pembahasan otomatis berbasis AI Studio",
+                future: "Website ini digunakan oleh banyak siswa selama masa UAS dan membantu mereka belajar lebih fokus karena materi yang tersedia sesuai dengan kisi-kisi yang beredar. Platform ini mendapat respons positif karena memudahkan persiapan ujian dan meningkatkan efektivitas belajar.",
+                images: IMAGES.projects[3].gallery,
+            },
+            {
+                title: "NETOUTOMATE GREEN",
+                desc: "Aplikasi berbasis web untuk mengotomatisasi monitoring perangkat MikroTik RouterOS. Sistem memanfaatkan Python Flask dan koneksi SSH untuk mengambil data router secara real-time, kemudian menampilkannya dalam antarmuka yang sederhana dan mudah digunakan.",
+                goal: "Menyederhanakan proses monitoring perangkat MikroTik tanpa perlu login berulang melalui WinBox atau terminal, sehingga administrasi jaringan menjadi lebih cepat, efisien, dan terpusat.",
+                output: "Login aman ke router melalui SSH, Pengambilan data interface secara otomatis, Dashboard monitoring berbasis web, Visualisasi status interface (Active/Running), MTU, MAC Address, dan informasi jaringan lainnya",
+                future: "Konfigurasi router (Write Configuration), Monitoring multi-router, Grafik traffic & bandwidth real-time, Notifikasi gangguan jaringan, Role-based user management dan logging aktivitas",
+                images: IMAGES.projects[4].gallery,
+            },
+            {
+                title: "Static Portfolio (Vibe Coding)",
+                desc: "Portfolio website statis dibangun dengan HTML, Tailwind CSS, dan vanilla JavaScript menggunakan pendekatan Vibe Coding bersama AI. Tanpa backend, fully client-side.",
+                goal: "Menghasilkan personal branding site yang cepat, ringan, aman, dan mudah di-deploy ke static hosting seperti GitHub Pages / Vercel.",
+                output: "Lighthouse score 98+, TTI <1.5s, fully responsive dari mobile 320px sampai desktop 4K, dan dark/light mode berjalan mulus.",
+                future: "Tambah CMS headless untuk section blog, integrasi Google Analytics, dan animasi Motion One yang lebih kaya.",
+                images: IMAGES.projects[5].gallery,
+            },
+        ];
+
+
+        /* ================= THEME ================= */
+        const html = document.documentElement;
+        const toggle = document.getElementById('themeToggle');
+        function setTheme(dark) {
+            html.classList.toggle('dark', dark);
+            localStorage.setItem('theme', dark ? 'dark' : 'light');
+        }
+        setTheme(localStorage.getItem('theme') !== 'light');
+        toggle.addEventListener('click', () => setTheme(!html.classList.contains('dark')));
+
+        /* ================= NAVBAR ================= */
+        const navbar = document.getElementById('navbar');
+        const hero = document.getElementById('hero');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > hero.offsetHeight * 0.6) {
+                navbar.classList.remove('opacity-0', '-translate-y-full');
+                navbar.classList.add('opacity-100', 'translate-y-0');
+            } else {
+                navbar.classList.add('opacity-0', '-translate-y-full');
+                navbar.classList.remove('opacity-100', 'translate-y-0');
+            }
+        });
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+        document.querySelectorAll('#mobileMenu a').forEach(a => a.addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.add('hidden');
+        }));
+
+        /* ================= TILT ================= */
+        const tilt = document.getElementById('tiltCard');
+        tilt.addEventListener('mousemove', (e) => {
+            const r = tilt.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - 0.5;
+            const y = (e.clientY - r.top) / r.height - 0.5;
+            tilt.style.transform = `rotateY(${x * 18}deg) rotateX(${-y * 18}deg) scale(1.04)`;
+        });
+        tilt.addEventListener('mouseleave', () => { tilt.style.transform = 'rotateY(0) rotateX(0) scale(1)'; });
+
+        /* ================= REVEAL ================= */
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+        /* ================= CANVAS NETWORK ================= */
+        const canvas = document.getElementById('netCanvas');
+        const ctx = canvas.getContext('2d');
+        let nodes = [];
+        function sizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        sizeCanvas();
+        window.addEventListener('resize', () => { sizeCanvas(); initNodes(); });
+        function initNodes() {
+            const count = Math.min(90, Math.floor(window.innerWidth / 18));
+            nodes = Array.from({ length: count }, () => ({
+                x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4
+            }));
+        }
+        initNodes();
+        let mouse = { x: -9999, y: -9999 };
+        window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const dark = html.classList.contains('dark');
+            const nodeCol = dark ? 'rgba(201,74,74,0.7)' : 'rgba(122,15,15,0.45)';
+            const lineCol = dark ? 'rgba(165,34,34,' : 'rgba(122,15,15,';
+            nodes.forEach(n => {
+                n.x += n.vx; n.y += n.vy;
+                if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
+                if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
+                ctx.beginPath(); ctx.arc(n.x, n.y, 1.5, 0, Math.PI * 2); ctx.fillStyle = nodeCol; ctx.fill();
+            });
+            for (let i = 0; i < nodes.length; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y;
+                    const d = Math.hypot(dx, dy);
+                    if (d < 130) {
+                        ctx.strokeStyle = lineCol + (0.25 * (1 - d / 130)) + ')';
+                        ctx.lineWidth = 0.6;
+                        ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke();
+                    }
+                }
+                const mdx = nodes[i].x - mouse.x, mdy = nodes[i].y - mouse.y, md = Math.hypot(mdx, mdy);
+                if (md < 160) {
+                    ctx.strokeStyle = lineCol + (0.5 * (1 - md / 160)) + ')';
+                    ctx.lineWidth = 0.8;
+                    ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+                }
+            }
+            requestAnimationFrame(draw);
+        }
+        draw();
+
+        /* ================= MODAL ================= */
+        const modal = document.getElementById('modal');
+        const stage = document.getElementById('sliderStage');
+        const dotsBox = document.getElementById('dots');
+        const counter = document.getElementById('slideCounter');
+        let currentProject = 0;
+        let currentSlide = 0;
+
+        function openModal(pid) {
+            currentProject = pid; currentSlide = 0;
+            const p = projects[pid];
+            document.getElementById('modalTitle').textContent = p.title;
+            document.getElementById('mDesc').textContent = p.desc;
+            document.getElementById('mGoal').textContent = p.goal;
+            document.getElementById('mOutput').textContent = p.output;
+            document.getElementById('mFuture').textContent = p.future;
+
+            stage.innerHTML = p.images.map((src, i) => (
+                `<img data-idx="${i}" src="${src}" onerror="this.src='https://placehold.co/1600x900/000000/f4c6c6?text=Project+${pid + 1}+—+Image+${i + 1}'" class="slide ${i === 0 ? 'active' : ''} w-full h-full object-contain" alt="Slide ${i + 1}"/>`
+            )).join('');
+            dotsBox.innerHTML = p.images.map((_, i) => (
+                `<button data-dot="${i}" class="w-2.5 h-2.5 rounded-full transition ${i === 0 ? 'bg-maroon-400 w-6' : 'bg-white/30'}"></button>`
+            )).join('');
+            dotsBox.querySelectorAll('button').forEach(b => {
+                b.addEventListener('click', () => goSlide(parseInt(b.dataset.dot)));
+            });
+            updateCounter();
+            modal.classList.remove('hidden'); modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal() {
+            modal.classList.add('hidden'); modal.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+        function goSlide(i) {
+            const p = projects[currentProject];
+            currentSlide = (i + p.images.length) % p.images.length;
+            stage.querySelectorAll('.slide').forEach((el, idx) => el.classList.toggle('active', idx === currentSlide));
+            dotsBox.querySelectorAll('button').forEach((el, idx) => {
+                el.className = 'rounded-full transition h-2.5 ' + (idx === currentSlide ? 'bg-maroon-400 w-6' : 'bg-white/30 w-2.5');
+            });
+            updateCounter();
+        }
+        function nextSlide() { goSlide(currentSlide + 1); }
+        function prevSlide() { goSlide(currentSlide - 1); }
+        function updateCounter() { counter.textContent = `${currentSlide + 1} / ${projects[currentProject].images.length}`; }
+
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+        document.addEventListener('keydown', (e) => {
+            if (modal.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeModal();
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+    </script>
+</body>
+
+</html>
