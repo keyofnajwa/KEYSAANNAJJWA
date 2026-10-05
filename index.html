@@ -767,6 +767,33 @@
                     </div>
                 </div>
 
+            <!-- Project 8 -->
+                <div class="glass rounded-2xl overflow-hidden reveal group flex flex-col">
+                    <div class="aspect-video overflow-hidden bg-black">
+                        <img id="img-project-cover-5" src="assets/HALAMAN UTAMA WEB SMKN 13.png"
+                            onerror="this.src='https://placehold.co/1600x900/09090b/f4c6c6?text=Project+5'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                            alt="Project 5" />
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <h3 class="text-lg font-bold text-adaptive mb-2">Website SMKN 13 Kota Bekasi </h3>
+                        <p class="text-adaptive-muted text-sm flex-1">Proyek ini merupakan front-end prototype web sekolah yang dibangun menggunakan teknologi statis untuk memverifikasi struktur navigasi</p>
+                        <div class="flex gap-2 mt-5">
+                            <a href="https://school-website-ashy-five.vercel.app/#" target="_blank"
+                                class="flex-1 glass border border-maroon-400/40 text-adaptive text-xs font-semibold px-3 py-2 rounded-lg flex items-center justify-center gap-2 hover:border-maroon-400">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.07.78 2.15 0 1.55-.02 2.79-.02 3.17 0 .31.21.67.79.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                                </svg>
+                                WEBSITE 
+                            </a>
+                            <button onclick="openModal(8)"
+                                class="btn-maroon flex-1 text-xs font-semibold px-3 py-2 rounded-lg">Details</button>
+                        </div>
+                    </div>
+                </div>
+
+
             </div>
         </div>
     </section>
@@ -982,6 +1009,13 @@
                         "assets/BOQ GTN.jpg", "assets/SPESIFIKASI DEVICE GTN.jpg", "assets/IPMAPGTN.jpg", "assets/LOKASI PNEMPATAN GTN.jpg",
                     ],
                 },
+                {
+                    cover: "assets/HALAMAN UTAMA WEBSITE SMKN 13 KOTA BEKASI.png",
+                    gallery: [
+                        "assets/WEB SMKN12-2.png","assets/WEB SMKN12-3.png","assets/WEB SMKN12-4.png","assets/WEB SMKN12-5.png","assets/WEB SMKN12-6.png","assets/WEB SMKN12-7.png","assets/WEB SMKN12-8.png"
+                    ],
+                }
+
             ],
         };
 
@@ -1058,6 +1092,14 @@
                 output: "Hasil akhir proyek ini berupa infrastruktur jaringan terintegrasi yang tervalidasi 100% melalui UAT, di mana seluruh divisi dan perangkat nirkabel sukses menerima konfigurasi IP dinamis, data Divisi Finance terisolasi total dari jaringan internal, serta seluruh pengguna dapat terhubung secara lancar dan aman ke server web publik di internet.",
                 future: "Fitur utama proyek ini mencakup efisiensi alokasi IP berbasis VLSM tanpa pemborosan, distribusi IP dinamis terpusat via DHCP Pool, isolasi mutlak data finansial menggunakan Extended ACL (SECURE_FINANCE), translasi IP Private ke IP Publik melalui NAT/PAT, serta konektivitas nirkabel terenkripsi WPA2-PSK AES untuk staf dan tamu.",
                 images: IMAGES.projects[7].gallery,
+            },
+            {
+                title: "WEBSITE SMKN 13 KOTA BEKASI",
+                desc: "Proyek ini merupakan front-end prototype web sekolah yang dibangun menggunakan teknologi statis untuk memverifikasi struktur navigasi, tata letak visual, dan kenyamanan tampilan di berbagai perangkat sebelum masuk ke tahap integrasi sistem.",
+                goal: "Merancang dan membangun antarmuka web sekolah yang informatif, modern, dan responsif guna mempermudah akses informasi profil serta program keahlian bagi calon siswa dan wali murid.",
+                output: "Menghasilkan prototype web statis berbasis HTML, CSS, dan JavaScript yang responsif, mencakup halaman utama, profil lembaga, informasi program keahlian, hingga alur pendaftaran awal beserta dokumentasi kodenya.",
+                future: "Ke depannya, web statis ini akan ditransformasikan menjadi platform dinamis terintegrasi database dan CMS untuk fitur PPDB online serta portal akademik, yang nantinya siap di-deploy ke domain resmi sekolah setelah kendala teknis infrastruktur selesai ditangani.",
+                images: IMAGES.projects[8].gallery,
             },
         ];
 
